@@ -12,9 +12,9 @@ class LwaButton extends StatefulWidget {
   final VoidCallback onPressed;
 
   const LwaButton({
-    Key? key,
+    super.key,
     required this.onPressed,
-  }) : super(key: key);
+  });
 
   @override
   LwaButtonState createState() => LwaButtonState();

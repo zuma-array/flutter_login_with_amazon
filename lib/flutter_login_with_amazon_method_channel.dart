@@ -18,19 +18,24 @@ class MethodChannelFlutterLoginWithAmazon
   }
 
   /// Logs in to Amazon with the provided [scopes]
+  ///
+  /// ```
   /// {
   ///   'profile': null,
   ///   'alexa:all': {
   ///     'productID': '<product_id_here>',
   ///     'productInstanceAttributes': {
-  ///       'deviceSerialNumber': '<serial number here>>',
+  ///       'deviceSerialNumber': '<serial number here>',
   ///     },
   ///   },
   /// }
+  /// ```
   ///
   /// To ensure successful login, check that the accessToken is not null
   ///
   /// returns
+  ///
+  /// ```
   /// {
   ///     'accessToken': '<access token result>',
   ///     'user': {
@@ -41,6 +46,7 @@ class MethodChannelFlutterLoginWithAmazon
   ///         'user info': '<user info as a Map<String,String> result>',
   ///     },
   /// }
+  /// ```
   @override
   Future<Map?> login(Map<String, dynamic> scopes) =>
       methodChannel.invokeMethod('login', scopes);

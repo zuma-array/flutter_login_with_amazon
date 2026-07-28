@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'dart:async';
-
 import 'package:flutter/services.dart';
 import 'package:flutter_login_with_amazon/flutter_login_with_amazon.dart';
 
@@ -31,10 +29,8 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  String _platformVersion = 'Unknown';
-  final _flutterLoginWithAmazonPlugin = FlutterLoginWithAmazon();
 
-  List<Widget> _authRespose = [];
+  List<Widget> _authResponse = [];
   String _logResult = '';
   String _result = '';
   String _codeChallengeMethod = 'plain';
@@ -44,35 +40,6 @@ class _MyAppState extends State<MyApp> {
   final _codeChallenge = TextEditingController(
       text: 'code_generated_by_the_dash_device_for_LWA_verification');
   final FlutterLoginWithAmazon lwa = FlutterLoginWithAmazon();
-
-  @override
-  void initState() {
-    super.initState();
-    initPlatformState();
-  }
-
-  // Platform messages are asynchronous, so we initialize in an async method.
-  Future<void> initPlatformState() async {
-    String platformVersion;
-    // Platform messages may fail, so we use a try/catch PlatformException.
-    // We also handle the message potentially returning null.
-    try {
-      platformVersion =
-          await _flutterLoginWithAmazonPlugin.getPlatformVersion() ??
-              'Unknown platform version';
-    } on PlatformException {
-      platformVersion = 'Failed to get platform version.';
-    }
-
-    // If the widget was removed from the tree while the asynchronous platform
-    // message was in flight, we want to discard the reply rather than calling
-    // setState to update our non-existent appearance.
-    if (!mounted) return;
-
-    setState(() {
-      _platformVersion = platformVersion;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +81,7 @@ class _MyAppState extends State<MyApp> {
                       _codeChallengeMethod = val ?? '';
                     });
                   },
-                  value: _codeChallengeMethod,
+                  initialValue: _codeChallengeMethod,
                   items: ['plain', 'S256']
                       .map((type) => DropdownMenuItem(
                             value: type,
@@ -135,7 +102,7 @@ class _MyAppState extends State<MyApp> {
                         _logResult = result.containsKey("accessToken")
                             ? "Logged In"
                             : "Cancelled";
-                        _authRespose = result.entries.map((entry) {
+                        _authResponse = result.entries.map((entry) {
                           return Text("${entry.key}: ${entry.value}");
                         }).toList();
                       });
@@ -167,7 +134,7 @@ class _MyAppState extends State<MyApp> {
                         .map((entry) => "${entry.key}: ${entry.value}")
                         .reduce((str, str2) => "$str, \n $str2");
                     setState(() {
-                      _authRespose = result.entries.map((entry) {
+                      _authResponse = result.entries.map((entry) {
                         return Text("${entry.key}: ${entry.value}");
                       }).toList();
                     });
@@ -195,7 +162,7 @@ class _MyAppState extends State<MyApp> {
                         .map((entry) => "${entry.key}: ${entry.value}")
                         .reduce((str, str2) => "$str, \n $str2");
                     setState(() {
-                      _authRespose = result.entries.map((entry) {
+                      _authResponse = result.entries.map((entry) {
                         return Text("${entry.key}: ${entry.value}");
                       }).toList();
                     });
@@ -207,7 +174,7 @@ class _MyAppState extends State<MyApp> {
                 onPressed: () async {
                   final result = await lwa.getAccessToken(_scopes);
                   setState(() {
-                    _authRespose = [Text('AccessToken: $result')];
+                    _authResponse = [Text('AccessToken: $result')];
                     _result = result ?? 'Result returned null';
                   });
                 },
@@ -224,7 +191,7 @@ class _MyAppState extends State<MyApp> {
                 child: const Text("Logout"),
               ),
               Text('LogResult: $_logResult'),
-              ..._authRespose,
+              ..._authResponse,
               ElevatedButton(
                 onPressed: () async {
                   Clipboard.setData(ClipboardData(text: _result));
