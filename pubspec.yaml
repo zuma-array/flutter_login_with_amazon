@@ -35,7 +35,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: com.projexe.flutter_login_with_amazon
+        package: ai.zuma.flutter.login_with_amazon
         pluginClass: FlutterLoginWithAmazonPlugin
       ios:
         pluginClass: FlutterLoginWithAmazonPlugin

@@ -1,4 +1,4 @@
-package com.projexe.flutter_login_with_amazon
+package ai.zuma.flutter.login_with_amazon
 
 import android.content.Context
 import android.os.Handler

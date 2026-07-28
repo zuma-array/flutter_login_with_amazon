@@ -1,4 +1,4 @@
-group = 'com.projexe.flutter_login_with_amazon'
+group = 'ai.zuma.flutter.login_with_amazon'
 version = '1.0-SNAPSHOT'
 
 buildscript {
